@@ -61,6 +61,8 @@ Open the Clipboard Manager. From there you can:
 - Create your own categories and collect or move entries into them.
 - Save an image from the selected entry.
 
+Saving text with **Ctrl+S** keeps the current editing position and selection, including when the saved clipboard entry appears in history.
+
 Formatted text keeps its original formatting when put on the clipboard. Editing its text in the manager creates plain text and does not alter the original entry. File groups contain paths rather than copies of the files themselves, so an entry may stop working if its files are moved or deleted.
 
 Older history entries are removed automatically, while entries in your own categories are retained. Older uncollected images may be removed sooner because image storage is limited.

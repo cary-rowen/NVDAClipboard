@@ -602,11 +602,6 @@ class ClipboardManagerFrame(wx.Frame):
 				and self._baselineText == expectedText
 				and self.editor.GetValue() == expectedText
 			)
-			preservedEditorOffset: int | None = None
-			preservedEditorText: str | None = None
-			if self._contentEditable and self._contentItemKey is not None and not wasDirty:
-				preservedEditorText = self._contentSourceText
-				preservedEditorOffset = self._getEditorCodePointOffset()
 			self._refreshCategories(previousCategory)
 			category = self._getSelectedCategory()
 			if self._isSearchSessionActive and category != previousCategory:
@@ -624,7 +619,7 @@ class ClipboardManagerFrame(wx.Frame):
 				and preferredHistoryItemId in self._itemKeys
 			):
 				self._reloadItemsFromController(preferredKey=preferredHistoryItemId)
-				self._loadActiveItem(confirmDirty=False)
+				self._loadActiveItem(confirmDirty=False, preserveEditorPosition=True)
 			elif wasDraft and category == previousCategory:
 				self._contentActiveKey = self._getActiveItemKey()
 				self._updateUiState()
@@ -632,13 +627,7 @@ class ClipboardManagerFrame(wx.Frame):
 				if self._isSearchSessionActive:
 					self._loadActiveSearchResult()
 				else:
-					self._loadActiveItem(confirmDirty=False)
-					if (
-						preservedEditorOffset is not None
-						and preservedEditorText is not None
-						and self._contentSourceText == preservedEditorText
-					):
-						self._setEditorCodePointOffset(preservedEditorOffset)
+					self._loadActiveItem(confirmDirty=False, preserveEditorPosition=True)
 			else:
 				self._updateUiState()
 		except Exception as error:
@@ -957,7 +946,12 @@ class ClipboardManagerFrame(wx.Frame):
 		self._activeItemKey = self._getActiveItemKey()
 		self._updateUiState()
 
-	def _loadActiveItem(self, *, confirmDirty: bool = True) -> bool:
+	def _loadActiveItem(
+		self,
+		*,
+		confirmDirty: bool = True,
+		preserveEditorPosition: bool = False,
+	) -> bool:
 		"""Load the active stored item into the content control."""
 		self._cancelPendingItemLoad()
 		category = self._getSelectedCategory()
@@ -1010,6 +1004,7 @@ class ClipboardManagerFrame(wx.Frame):
 			kind=details.kind,
 			hasImage=details.hasImage,
 			canUpload=details.canUpload,
+			preserveEditorPosition=preserveEditorPosition,
 		)
 		return True
 
@@ -1024,8 +1019,16 @@ class ClipboardManagerFrame(wx.Frame):
 		hasImage: bool,
 		canUpload: bool,
 		isDraft: bool = False,
+		preserveEditorPosition: bool = False,
 	) -> None:
 		"""Replace content silently and record its source and capabilities."""
+		keepEditorContent = (
+			preserveEditorPosition
+			and isEditable
+			and self._contentEditable
+			and category == self._contentCategory
+			and text.replace("\r\n", "\n").replace("\r", "\n") == self.editor.GetValue()
+		)
 		self._contentEditable = isEditable
 		self._contentCategory = category
 		self._contentItemKey = itemKey
@@ -1037,7 +1040,8 @@ class ClipboardManagerFrame(wx.Frame):
 		self._isSettingContent = True
 		try:
 			self.editor.SetEditable(True)
-			self.editor.ChangeValue(text)
+			if not keepEditorContent:
+				self.editor.ChangeValue(text)
 			self.editor.SetEditable(isEditable and not self._isSearchSessionActive)
 			self.editor.SetName(contentKind)
 			self.contentLabel.SetLabel(
@@ -1050,7 +1054,8 @@ class ClipboardManagerFrame(wx.Frame):
 		self._baselineText = self.editor.GetValue()
 		self._isDirty = False
 		self._dirtyStateNeedsCheck = False
-		self.editor.SetInsertionPoint(0)
+		if not keepEditorContent:
+			self.editor.SetInsertionPoint(0)
 		self._updateUiState()
 
 	def _startPlainTextDraft(self, text: str = "") -> None:
@@ -1221,7 +1226,7 @@ class ClipboardManagerFrame(wx.Frame):
 				return True
 			if not self.controller.isHistoryCategory(category):
 				self._reloadItemsFromController(preferredIndex=0, selectedKeys=())
-				self._loadActiveItem(confirmDirty=False)
+				self._loadActiveItem(confirmDirty=False, preserveEditorPosition=True)
 		except Exception as error:
 			self._showError(error)
 			return False
