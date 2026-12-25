@@ -23,7 +23,7 @@ Press the current line or navigation unit command once to read it, twice in quic
 
 The add-on overrides NVDA's standard **Report clipboard text** command (`NVDA+C`): one press reports a clipboard summary, and two presses open the content in browse mode. HTML is shown when available; otherwise Markdown and common LaTeX are rendered, while content that might execute scripts or load external resources is removed. To view the text as-is, enable **Show clipboard content as plain text in browse mode (do not render)** under **NVDA Clipboard** in NVDA Settings.
 
-In NVDA Settings, **NVDA Clipboard > Information included in the clipboard summary** lets you choose which text, file, and image details are reported by a single press of `NVDA+C`. Use the arrow keys to select an item and Space to check or uncheck it. All details are enabled by default. Changes take effect after Apply or OK, without copying again. If all details are unchecked, the summary still reports the content type and essential availability messages. Statistics that are not requested are not started; requested file statistics still report incomplete or failed calculations. History lists and detail windows are unaffected.
+Choose which text, file, and image details the summary includes under **NVDA Clipboard** in NVDA Settings.
 
 ### Selecting, Copying, and Pasting Text
 
@@ -60,8 +60,6 @@ Open the Clipboard Manager. From there you can:
 - Edit text, open or save text files, find and replace text (including with regular expressions), and go to a line.
 - Create your own categories and collect or move entries into them.
 - Save an image from the selected entry.
-
-Saving text with **Ctrl+S** keeps the current editing position and selection, including when the saved clipboard entry appears in history.
 
 Formatted text keeps its original formatting when put on the clipboard. Editing its text in the manager creates plain text and does not alter the original entry. File groups contain paths rather than copies of the files themselves, so an entry may stop working if its files are moved or deleted.
 

@@ -305,7 +305,8 @@ class ManagerSavePositionTests(unittest.TestCase):
 	def testUnchangedWindowsNewlinesKeepEditor(self):
 		manager = self._manager()
 		manager.controller.getItemDetails.return_value.content = manager.editor.GetValue().replace(
-			"\n", "\r\n"
+			"\n",
+			"\r\n",
 		)
 		manager._loadActiveItem(confirmDirty=False, preserveEditorPosition=True)
 		manager.editor.ChangeValue.assert_not_called()

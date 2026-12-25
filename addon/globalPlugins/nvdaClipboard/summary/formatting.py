@@ -35,7 +35,7 @@ TEXT_STATISTIC_FIELDS = frozenset(
 		"hanCharacterCount",
 		"punctuationCount",
 		"symbolCount",
-	}
+	},
 )
 FILE_STATISTIC_FIELDS = frozenset({"byteCount", "fileCount", "directoryCount"})
 
@@ -238,7 +238,7 @@ def _formatTextStatisticsSummary(
 				"{count} character (including whitespace)",
 				"{count} characters (including whitespace)",
 				statistics.characterCount,
-			).format(count=statistics.characterCount)
+			).format(count=statistics.characterCount),
 		)
 	if "nonWhitespaceCharacterCount" not in excluded:
 		details.append(
@@ -247,7 +247,7 @@ def _formatTextStatisticsSummary(
 				"{count} character (excluding whitespace)",
 				"{count} characters (excluding whitespace)",
 				statistics.nonWhitespaceCharacterCount,
-			).format(count=statistics.nonWhitespaceCharacterCount)
+			).format(count=statistics.nonWhitespaceCharacterCount),
 		)
 	attributes = []
 	if statistics.hanCharacterCount and "hanCharacterCount" not in excluded:

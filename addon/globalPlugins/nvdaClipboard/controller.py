@@ -589,8 +589,10 @@ class ClipboardController:
 		_ = calculation.poll()
 		ui.message(
 			formatFileSizeSummary(
-				self._getReportSummary(), calculation.getProgress(), getExcludedSummaryFields()
-			)
+				self._getReportSummary(),
+				calculation.getProgress(),
+				getExcludedSummaryFields(),
+			),
 		)
 
 	def _reportTextStatisticsSummary(self, calculation: TextStatisticsCalculation) -> None:
@@ -604,7 +606,7 @@ class ClipboardController:
 				columnNumber,
 				progress,
 				getExcludedSummaryFields(),
-			)
+			),
 		)
 
 	def moveToFirstLine(self) -> None:

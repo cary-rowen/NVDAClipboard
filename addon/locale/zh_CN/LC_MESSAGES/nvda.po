@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: nvdaClipboard 0.5.5\n"
 "Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
-"POT-Creation-Date: 2026-11-18 00:10+0800\n"
+"POT-Creation-Date: 2026-12-25 23:35+0800\n"
 "PO-Revision-Date: 2026-11-18 00:10+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -24,7 +24,7 @@ msgstr ""
 #. Translators: Summary/title for this add-on
 #. to be shown on installation and add-on information found in add-on store
 #: addon\globalPlugins\nvdaClipboard\__init__.py:33
-#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:43 buildVars.py:32
+#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:77 buildVars.py:32
 msgid "NVDA Clipboard"
 msgstr "剪贴板"
 
@@ -194,340 +194,340 @@ msgid "PNG images (*.png)|*.png"
 msgstr "PNG 图片 (*.png)|*.png"
 
 #. Translators: Error shown when an add-on window cannot open because NVDA's main window is unavailable.
-#: addon\globalPlugins\nvdaClipboard\controller.py:121
+#: addon\globalPlugins\nvdaClipboard\controller.py:123
 msgid "NVDA's main window is unavailable"
 msgstr "NVDA 主窗口不可用"
 
 #. Translators: Name of the built-in category containing recent clipboard text.
-#: addon\globalPlugins\nvdaClipboard\controller.py:124
+#: addon\globalPlugins\nvdaClipboard\controller.py:126
 msgid "Clipboard history"
 msgstr "剪贴板历史"
 
-#: addon\globalPlugins\nvdaClipboard\controller.py:128
+#: addon\globalPlugins\nvdaClipboard\controller.py:130
 msgid ""
 "Tiantan Cloud Clipboard is disabled. Enable it in settings, then restart "
 "NVDA."
 msgstr "天坦云剪贴板已禁用。请在设置中启用，然后重启 NVDA。"
 
 #. Translators: Summary used when the system clipboard is empty.
-#: addon\globalPlugins\nvdaClipboard\controller.py:262
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:294
+#: addon\globalPlugins\nvdaClipboard\controller.py:265
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:358
 msgid "Clipboard is empty"
 msgstr "剪贴板为空"
 
 #. Translators: Message shown when another Tiantan Cloud Clipboard receive is still running.
-#: addon\globalPlugins\nvdaClipboard\controller.py:428
+#: addon\globalPlugins\nvdaClipboard\controller.py:431
 msgid "A Tiantan Cloud Clipboard receive is already in progress"
 msgstr "云剪贴板接收正在进行"
 
-#: addon\globalPlugins\nvdaClipboard\controller.py:441
+#: addon\globalPlugins\nvdaClipboard\controller.py:444
 msgid ""
 "Keyboard focus could not be identified. Tiantan Cloud Clipboard paste was "
 "cancelled."
 msgstr "无法确定键盘焦点，已取消云剪贴板粘贴。"
 
 #. Translators: Cloud paste cancellation because focus changed before pasting.
-#: addon\globalPlugins\nvdaClipboard\controller.py:451
-#: addon\globalPlugins\nvdaClipboard\controller.py:1983
+#: addon\globalPlugins\nvdaClipboard\controller.py:454
+#: addon\globalPlugins\nvdaClipboard\controller.py:2010
 msgid "Focus changed. Tiantan Cloud Clipboard paste was cancelled."
 msgstr "焦点已改变，已取消云剪贴板粘贴。"
 
 #. Translators: Error shown when the current clipboard cannot be read for the viewer.
-#: addon\globalPlugins\nvdaClipboard\controller.py:545
+#: addon\globalPlugins\nvdaClipboard\controller.py:555
 msgid "Could not read the clipboard content"
 msgstr "无法读取剪贴板内容"
 
 #. Translators: Title of the browse mode window showing clipboard content.
-#: addon\globalPlugins\nvdaClipboard\controller.py:549
+#: addon\globalPlugins\nvdaClipboard\controller.py:559
 msgid "Clipboard content"
 msgstr "剪贴板内容"
 
 #. Translators: Indicates the start of clipboard text selected for pasting.
-#: addon\globalPlugins\nvdaClipboard\controller.py:660
+#: addon\globalPlugins\nvdaClipboard\controller.py:685
 msgid "Start marked"
 msgstr "开始点已标记"
 
 #. Translators: Presented when clipboard selection has no start marker.
-#: addon\globalPlugins\nvdaClipboard\controller.py:669
+#: addon\globalPlugins\nvdaClipboard\controller.py:694
 msgid "No start marker set"
 msgstr "未设置开始点"
 
 #. Translators: Braille message showing text selected in clipboard navigation.
-#: addon\globalPlugins\nvdaClipboard\controller.py:672
+#: addon\globalPlugins\nvdaClipboard\controller.py:697
 #, python-format
 msgid "%s selected"
 msgstr "%s 已选择"
 
 #. Translators: Message shown when a command requires selected text.
 #. Translators: Message shown when append is requested without selected text.
-#: addon\globalPlugins\nvdaClipboard\controller.py:684
-#: addon\globalPlugins\nvdaClipboard\controller.py:720
+#: addon\globalPlugins\nvdaClipboard\controller.py:709
+#: addon\globalPlugins\nvdaClipboard\controller.py:745
 msgid "No text is selected"
 msgstr "未选择文本"
 
 #. Translators: Announced after text is appended to the clipboard.
-#: addon\globalPlugins\nvdaClipboard\controller.py:706
+#: addon\globalPlugins\nvdaClipboard\controller.py:731
 #, python-brace-format
 msgid "Appended to clipboard: {text}"
 msgstr "已追加 {text} 到剪贴板"
 
 #. Translators: Displayed in braille after text is appended to the clipboard.
-#: addon\globalPlugins\nvdaClipboard\controller.py:708
+#: addon\globalPlugins\nvdaClipboard\controller.py:733
 #, python-brace-format
 msgid "Appended: {text}"
 msgstr "已追加 {text}"
 
 #. Translators: Confirmation after selected text is appended to the clipboard.
-#: addon\globalPlugins\nvdaClipboard\controller.py:724
+#: addon\globalPlugins\nvdaClipboard\controller.py:749
 msgid "Selected text appended"
 msgstr "已追加所选文本"
 
 #. Translators: Message shown when a screenshot is blocked by screen curtain.
-#: addon\globalPlugins\nvdaClipboard\controller.py:732
+#: addon\globalPlugins\nvdaClipboard\controller.py:757
 msgid "Disable screen curtain before taking a screenshot"
 msgstr "请先关闭黑屏再进行截屏"
 
 #. Translators: Error shown when a navigator object screenshot cannot be copied.
-#: addon\globalPlugins\nvdaClipboard\controller.py:737
-#: addon\globalPlugins\nvdaClipboard\controller.py:741
+#: addon\globalPlugins\nvdaClipboard\controller.py:762
+#: addon\globalPlugins\nvdaClipboard\controller.py:766
 msgid "Could not copy the navigator object image"
 msgstr "无法复制导航对象图片"
 
 #. Translators: Error shown when a navigator object screenshot cannot be encoded for history.
-#: addon\globalPlugins\nvdaClipboard\controller.py:746
+#: addon\globalPlugins\nvdaClipboard\controller.py:771
 msgid "Could not prepare the navigator object image"
 msgstr "无法处理导航对象图片"
 
 #. Translators: Confirmation after a navigator object screenshot is copied.
-#: addon\globalPlugins\nvdaClipboard\controller.py:760
+#: addon\globalPlugins\nvdaClipboard\controller.py:785
 msgid "Navigator object image copied to the clipboard"
 msgstr "导航对象图片已复制到剪贴板"
 
 #. Translators: Disambiguates a synchronized user category from the built-in history view.
-#: addon\globalPlugins\nvdaClipboard\controller.py:832
+#: addon\globalPlugins\nvdaClipboard\controller.py:857
 #, python-brace-format
 msgid "{name} (OneDrive category)"
 msgstr "{name}（OneDrive 类别）"
 
 #. Translators: Error shown when a draft is saved directly to history.
-#: addon\globalPlugins\nvdaClipboard\controller.py:944
+#: addon\globalPlugins\nvdaClipboard\controller.py:969
 msgid "Clipboard history can only be changed through the system clipboard"
 msgstr "只能通过系统剪贴板更改剪贴板历史"
 
 #. Translators: Error shown when an empty category entry is requested.
-#: addon\globalPlugins\nvdaClipboard\controller.py:947
+#: addon\globalPlugins\nvdaClipboard\controller.py:972
 msgid "An empty entry cannot be saved"
 msgstr "无法保存空条目"
 
 #. Translators: Error shown when another application changes the clipboard before an entry is written.
 #. Translators: Error shown when another application changes the clipboard during an append action.
-#: addon\globalPlugins\nvdaClipboard\controller.py:977
-#: addon\globalPlugins\nvdaClipboard\controller.py:1027
-#: addon\globalPlugins\nvdaClipboard\controller.py:1038
-#: addon\globalPlugins\nvdaClipboard\controller.py:1442
+#: addon\globalPlugins\nvdaClipboard\controller.py:1002
+#: addon\globalPlugins\nvdaClipboard\controller.py:1052
+#: addon\globalPlugins\nvdaClipboard\controller.py:1063
 #: addon\globalPlugins\nvdaClipboard\controller.py:1469
-#: addon\globalPlugins\nvdaClipboard\controller.py:1580
+#: addon\globalPlugins\nvdaClipboard\controller.py:1496
+#: addon\globalPlugins\nvdaClipboard\controller.py:1607
 msgid "The clipboard changed before it could be updated. Try again."
 msgstr "剪贴板在更新前发生了变化，请重试。"
 
 #. Translators: Error shown when supported formats cannot be written to the clipboard.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1018
-#: addon\globalPlugins\nvdaClipboard\controller.py:1023
-#: addon\globalPlugins\nvdaClipboard\controller.py:1047
-#: addon\globalPlugins\nvdaClipboard\controller.py:1484
+#: addon\globalPlugins\nvdaClipboard\controller.py:1043
+#: addon\globalPlugins\nvdaClipboard\controller.py:1048
+#: addon\globalPlugins\nvdaClipboard\controller.py:1072
+#: addon\globalPlugins\nvdaClipboard\controller.py:1511
 #: addon\globalPlugins\nvdaClipboard\paste.py:180
 msgid "Could not write to the system clipboard"
 msgstr "无法写入系统剪贴板"
 
 #. Translators: Error shown when an item is moved into clipboard history.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1060
+#: addon\globalPlugins\nvdaClipboard\controller.py:1085
 msgid "Entries cannot be moved into clipboard history"
 msgstr "无法将条目移动到剪贴板历史"
 
 #. Translators: Error shown when the current clipboard image cannot be read.
 #. Translators: Error shown when an expected clipboard image cannot be read.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1187
-#: addon\globalPlugins\nvdaClipboard\controller.py:1195
-#: addon\globalPlugins\nvdaClipboard\controller.py:1204
+#: addon\globalPlugins\nvdaClipboard\controller.py:1212
+#: addon\globalPlugins\nvdaClipboard\controller.py:1220
+#: addon\globalPlugins\nvdaClipboard\controller.py:1229
 msgid "Could not read the clipboard image"
 msgstr "无法读取剪贴板图片"
 
 #. Translators: Message shown when no clipboard image is available to save.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1190
+#: addon\globalPlugins\nvdaClipboard\controller.py:1215
 msgid "There is no clipboard image to save"
 msgstr "剪贴板中没有可保存的图片"
 
 #. Translators: Title of the dialog used to save the current clipboard image.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1198
+#: addon\globalPlugins\nvdaClipboard\controller.py:1223
 msgid "Save clipboard image"
 msgstr "保存剪贴板图片"
 
 #. Translators: Error shown when the clipboard image cannot be saved.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1201
+#: addon\globalPlugins\nvdaClipboard\controller.py:1226
 msgid "Could not save the clipboard image"
 msgstr "无法保存剪贴板图片"
 
 #. Translators: Confirmation after saving a clipboard image.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1208
+#: addon\globalPlugins\nvdaClipboard\controller.py:1233
 msgid "Clipboard image saved"
 msgstr "剪贴板图片已保存"
 
 #. Translators: Error shown when a selected history entry has no exportable image.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1215
+#: addon\globalPlugins\nvdaClipboard\controller.py:1240
 msgid "The selected entry does not contain a saved image"
 msgstr "所选条目不包含已保存的图片"
 
 #. Translators: Title of the dialog used to save an image selected in clipboard history.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1218
+#: addon\globalPlugins\nvdaClipboard\controller.py:1243
 msgid "Save selected image"
 msgstr "保存所选图片"
 
 #. Translators: Error shown when a stored clipboard image cannot be saved.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1221
+#: addon\globalPlugins\nvdaClipboard\controller.py:1246
 msgid "Could not save the selected image"
 msgstr "无法保存所选图片"
 
 #. Translators: Error shown when stored PNG image data is invalid.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1224
+#: addon\globalPlugins\nvdaClipboard\controller.py:1249
 msgid "The saved image data is invalid"
 msgstr "保存的图片数据无效"
 
 #. Translators: Confirmation after saving an image selected from clipboard history.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1227
+#: addon\globalPlugins\nvdaClipboard\controller.py:1252
 msgid "Selected image saved"
 msgstr "所选图片已保存"
 
 #. Translators: Message shown when oversized rich formats are omitted from a history entry.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1301
+#: addon\globalPlugins\nvdaClipboard\controller.py:1327
 msgid "Some text formatting was too large and was not saved in history"
 msgstr "部分文本格式数据过大，未保存到历史记录"
 
 #. Translators: Message shown when mixed clipboard content is retained as text only.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1338
+#: addon\globalPlugins\nvdaClipboard\controller.py:1365
 msgid "The text was saved in history, but its image could not be stored"
 msgstr "文本已保存到历史记录，但无法保存其中的图片"
 
 #. Translators: Error shown when a last-spoken command has no captured speech text.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1352
+#: addon\globalPlugins\nvdaClipboard\controller.py:1379
 msgid "No spoken text is available"
 msgstr "没有可用的朗读文本"
 
 #. Translators: Error shown when text cannot be appended because the clipboard is busy.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1360
+#: addon\globalPlugins\nvdaClipboard\controller.py:1387
 msgid "Could not read the current clipboard"
 msgstr "无法读取当前剪贴板"
 
 #. Translators: Error shown when the system clipboard cannot be cleared.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1586
+#: addon\globalPlugins\nvdaClipboard\controller.py:1613
 msgid "Could not clear the system clipboard"
 msgstr "无法清空系统剪贴板"
 
 #. Translators: Confirmation before clearing the system clipboard from an empty editor.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1641
+#: addon\globalPlugins\nvdaClipboard\controller.py:1668
 msgid "The editor is empty. Clear the system clipboard?"
 msgstr "编辑框为空，是否清空系统剪贴板？"
 
 #. Translators: Title of the clear clipboard confirmation dialog.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1643
+#: addon\globalPlugins\nvdaClipboard\controller.py:1670
 msgid "Clear Clipboard"
 msgstr "清空剪贴板"
 
 #. Translators: Presented when a clipboard text command is used without clipboard text.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1669
+#: addon\globalPlugins\nvdaClipboard\controller.py:1696
 msgid "There is no text on the clipboard"
 msgstr "剪贴板内没有文本"
 
 #. Translators: Message shown when text navigation is attempted on an image.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1684
+#: addon\globalPlugins\nvdaClipboard\controller.py:1711
 msgid "Image content cannot be browsed as text"
 msgstr "无法以文本方式浏览图片内容"
 
-#: addon\globalPlugins\nvdaClipboard\controller.py:1730
+#: addon\globalPlugins\nvdaClipboard\controller.py:1757
 #, python-brace-format
 msgid "{index}. {summary}"
 msgstr "{index}. {summary}"
 
 #. Translators: Category and entry count reported by the global category navigation command.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1746
+#: addon\globalPlugins\nvdaClipboard\controller.py:1773
 #, python-brace-format
 msgid "{category}, {count} entry"
 msgid_plural "{category}, {count} entries"
 msgstr[0] "{category}，{count} 个条目"
 
 #. Translators: Error shown when a clipboard category name is empty.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1787
+#: addon\globalPlugins\nvdaClipboard\controller.py:1814
 msgid "The category name cannot be empty"
 msgstr "类别名称不能为空"
 
 #. Translators: Error shown when the built-in history name is used for a category.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1790
+#: addon\globalPlugins\nvdaClipboard\controller.py:1817
 msgid "That category name is reserved"
 msgstr "该类别名称已被保留"
 
 #. Translators: Error shown when a clipboard category already exists.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1793
+#: addon\globalPlugins\nvdaClipboard\controller.py:1820
 msgid "A category with that name already exists"
 msgstr "已存在同名类别"
 
 #. Translators: Error shown when a clipboard category no longer exists.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1796
+#: addon\globalPlugins\nvdaClipboard\controller.py:1823
 msgid "The selected category no longer exists"
 msgstr "所选类别已不存在"
 
 #. Translators: Error shown when deletion of a non-empty category is attempted.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1799
+#: addon\globalPlugins\nvdaClipboard\controller.py:1826
 msgid "Delete all entries before deleting this category"
 msgstr "请先删除该类别中的所有条目"
 
 #. Translators: Error shown when a collected image cannot fit in clipboard storage.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1802
+#: addon\globalPlugins\nvdaClipboard\controller.py:1829
 msgid "The image cannot fit in clipboard history storage"
 msgstr "剪贴板历史存储空间不足，无法保存该图片"
 
 #. Translators: Error shown when stored clipboard entry data is invalid or missing.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1805
+#: addon\globalPlugins\nvdaClipboard\controller.py:1832
 msgid "The selected clipboard entry is no longer available"
 msgstr "所选剪贴板条目已不可用"
 
 #. Translators: Error shown for an invalid clipboard category operation.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1808
+#: addon\globalPlugins\nvdaClipboard\controller.py:1835
 msgid "The requested category operation is not valid"
 msgstr "请求的类别操作无效"
 
 #. Translators: Generic clipboard storage operation error.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1810
+#: addon\globalPlugins\nvdaClipboard\controller.py:1837
 msgid "Could not update clipboard storage"
 msgstr "无法更新剪贴板存储"
 
 #. Translators: Error shown when current clipboard upload policy cannot be checked.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1897
+#: addon\globalPlugins\nvdaClipboard\controller.py:1924
 msgid "Could not verify the current clipboard for upload"
 msgstr "无法验证当前剪贴板是否允许上传"
 
 #. Translators: Message shown when an application forbids cloud upload of clipboard content.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1902
+#: addon\globalPlugins\nvdaClipboard\controller.py:1929
 msgid "The current clipboard content is protected from cloud upload"
 msgstr "当前剪贴板内容受保护，禁止上传到云端"
 
 #. Translators: Cloud paste cancellation because another application changed the clipboard.
-#: addon\globalPlugins\nvdaClipboard\controller.py:1987
-#: addon\globalPlugins\nvdaClipboard\controller.py:2018
+#: addon\globalPlugins\nvdaClipboard\controller.py:2014
+#: addon\globalPlugins\nvdaClipboard\controller.py:2045
 msgid "Clipboard changed. Tiantan Cloud Clipboard paste was cancelled."
 msgstr "剪贴板已改变，已取消云剪贴板粘贴。"
 
-#: addon\globalPlugins\nvdaClipboard\controller.py:2007
+#: addon\globalPlugins\nvdaClipboard\controller.py:2034
 msgid ""
 "The keyboard shortcut was not released. Tiantan Cloud Clipboard text was "
 "left on the clipboard without pasting."
 msgstr "快捷键未释放。云剪贴板文本已保留在剪贴板中，但未粘贴。"
 
 #. Translators: Confirmation after downloaded cloud text is pasted.
-#: addon\globalPlugins\nvdaClipboard\controller.py:2022
+#: addon\globalPlugins\nvdaClipboard\controller.py:2049
 msgid "Pasted from Tiantan Cloud Clipboard"
 msgstr "已从云剪贴板粘贴"
 
 #. Translators: Error shown when the cloud paste keyboard gesture fails.
-#: addon\globalPlugins\nvdaClipboard\controller.py:2026
+#: addon\globalPlugins\nvdaClipboard\controller.py:2053
 msgid "Tiantan Cloud Clipboard paste failed"
 msgstr "云剪贴板粘贴失败"
 
@@ -667,7 +667,7 @@ msgstr "清空搜索(&L)"
 
 #. Translators: Label for the stored clipboard entry list.
 #: addon\globalPlugins\nvdaClipboard\manager\window.py:215
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:848
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:837
 msgid "En&tries:"
 msgstr "条目(&T)："
 
@@ -882,239 +882,239 @@ msgid "Clo&ud"
 msgstr "云(&Y)"
 
 #. Translators: Label shown while clipboard manager search results are being updated.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:838
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:827
 msgid "Search resul&ts:"
 msgstr "搜索结果(&T)："
 
 #. Translators: Label for one or multiple clipboard manager search results.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:842
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:831
 #, python-brace-format
 msgid "Search resul&t ({count}):"
 msgid_plural "Search resul&ts ({count}):"
 msgstr[0] "搜索结果(&T)（{count} 条）："
 
 #. Translators: Message reported when a clipboard manager search has no results.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:892
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:881
 msgid "No matching entries."
 msgstr "没有匹配的条目。"
 
 #. Translators: Error shown when a selected clipboard item changed unexpectedly.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1001
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:995
 msgid "The selected clipboard entry changed before it could be loaded."
 msgstr "所选剪贴板条目在加载前发生了变化。"
 
 #. Translators: Dynamic label for manager content. ``kind`` describes the selected content type.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1045
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1049
 #, python-brace-format
 msgid "C&ontent ({kind}):"
 msgstr "内容(&O)（{kind}）："
 
 #. Translators: Kind of a plain-text draft in the manager.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1081
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1086
 msgid "Plain-text draft"
 msgstr "纯文本草稿"
 
 #. Translators: Kind of stored plain text in the manager.
 #. Translators: Type-only summary of plain text before exact statistics are available.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1084
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:257
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1089
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:312
 msgid "Plain text"
 msgstr "纯文本"
 
 #. Translators: Kind of stored formatted text in the manager.
 #. Translators: Type-only summary of formatted text before exact statistics are available.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1087
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:260
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1092
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:315
 msgid "Formatted text"
 msgstr "格式化文本"
 
 #. Translators: Kind of stored text-and-image content in the manager.
 #. Translators: Type of clipboard content containing both text and an image.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1090
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:263
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1095
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:318
 msgid "Text and image"
 msgstr "文本和图片"
 
 #. Translators: Kind of a stored image summary in the manager.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1093
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1098
 msgid "Image summary"
 msgstr "图片摘要"
 
 #. Translators: Kind of a stored file group in the manager.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1096
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1101
 msgid "File group"
 msgstr "文件组"
 
 #. Translators: Kind of an empty manager content control.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1098
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1103
 msgid "Empty"
 msgstr "空"
 
 #. Translators: Label for the system clipboard target in save commands.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1189
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1194
 msgid "System Clipboard"
 msgstr "系统剪贴板"
 
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1201
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1206
 #, python-brace-format
 msgid "Save to {target}\tCtrl+S"
 msgstr "保存到{target}\tCtrl+S"
 
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1204
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1209
 #, python-brace-format
 msgid "Save to {target} and Close Window\tCtrl+Shift+X"
 msgstr "保存到{target}并关闭窗口\tCtrl+Shift+X"
 
 #. Translators: Button that puts modified text on the system clipboard.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1238
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1243
 msgid "Put on Clipboard"
 msgstr "放入剪贴板"
 
 #. Translators: Button that saves modified text in the selected user category.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1241
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1246
 msgid "Save to Current Category"
 msgstr "保存到当前类别"
 
 #. Translators: Prompt shown before leaving modified plain text.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1245
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1250
 msgid ""
 "The content has unsaved text changes. Choose an action before continuing."
 msgstr "内容中有尚未保存的文本更改，请选择一项操作后再继续。"
 
 #. Translators: Button that discards modified clipboard manager text.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1252
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1257
 msgid "Discard"
 msgstr "放弃"
 
 #. Translators: Button that cancels leaving modified clipboard manager text.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1254
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1259
 msgid "Cancel"
 msgstr "取消"
 
 #. Translators: Generic clipboard manager error.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1420
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1425
 msgid "The operation failed."
 msgstr "操作失败。"
 
 #. Translators: Context menu command to create a clipboard category.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1467
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1472
 msgid "&New..."
 msgstr "新建(&N)..."
 
 #. Translators: Context menu command to rename a clipboard category.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1472
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1477
 msgid "&Rename..."
 msgstr "重命名(&R)..."
 
 #. Translators: Context menu command to delete a clipboard category.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1477
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1482
 msgid "&Delete"
 msgstr "删除(&D)"
 
 #. Translators: Context menu command to put an entry on the clipboard.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1559
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1564
 msgid "Put on Clipboa&rd"
 msgstr "放入剪贴板(&R)"
 
 #. Translators: Context menu command to move or collect selected entries.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1565
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1570
 msgid "&Move or Collect..."
 msgstr "移动或收藏(&M)..."
 
 #. Translators: Context menu command to remove missing paths from selected file groups.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1571
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1576
 msgid "Remove &Missing Files"
 msgstr "移除缺失文件(&M)"
 
 #. Translators: Context menu command to delete one or multiple clipboard entries.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1578
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1583
 #, python-brace-format
 msgid "De&lete Entry"
 msgid_plural "De&lete {count} Entries"
 msgstr[0] "删除 {count} 个条目(&L)"
 
 #. Translators: Context command to save the image from the selected entry.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1590
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1595
 msgid "Save Selected &Image..."
 msgstr "保存所选图片(&I)..."
 
 #. Translators: Prompt for the name of a new clipboard category.
 #. Translators: Prompt for a new name for a clipboard category.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1716
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1738
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1721
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1743
 msgid "Enter the new category name:"
 msgstr "请输入新的类别名称："
 
 #. Translators: Error shown when a clipboard category name is empty.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1721
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1743
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1726
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1748
 msgid "The category name cannot be empty."
 msgstr "类别名称不能为空。"
 
 #. Translators: Confirmation before deleting an empty clipboard category.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1767
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1772
 msgid "Delete the selected category?"
 msgstr "是否删除所选类别？"
 
 #. Translators: Message shown when no user category can receive an entry.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1813
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1818
 msgid "Create another user category first."
 msgstr "请先创建另一个用户类别。"
 
 #. Translators: Prompt for the destination category of selected entries.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1818
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1823
 msgid "Choose the destination category:"
 msgstr "请选择目标类别："
 
 #. Translators: Confirmation before deleting one or multiple clipboard entries.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1864
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1869
 #, python-brace-format
 msgid "Delete the selected entry?"
 msgid_plural "Delete the {count} selected entries?"
 msgstr[0] "是否删除选中的 {count} 个条目？"
 
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1896
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1901
 msgid ""
 "Remove missing files from the selected file groups? File groups with no "
 "remaining files will be deleted."
 msgstr "要从选中的文件组移除缺失文件吗？没有剩余文件的文件组将被删除。"
 
 #. Translators: Message shown when selected file groups have no missing paths.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1935
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1940
 msgid "No missing files"
 msgstr "没有缺失文件"
 
 #. Translators: Message shown after removing one or multiple missing paths from file groups.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1940
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1945
 #, python-brace-format
 msgid "Removed {count} missing file"
 msgid_plural "Removed {count} missing files"
 msgstr[0] "已移除 {count} 个缺失文件"
 
 #. Translators: Title of the file dialog for opening text.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1988
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1993
 msgid "Open Text File"
 msgstr "打开文本文件"
 
 #. Translators: File type filter for clipboard manager text files.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1990
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:2026
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:1995
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:2031
 msgid "Text files (*.txt)|*.txt|All files (*.*)|*.*"
 msgstr "文本文件 (*.txt)|*.txt|所有文件 (*.*)|*.*"
 
 #. Translators: Error shown when a selected text file exceeds the manager's size limit.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:1998
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:2003
 #, python-brace-format
 msgid "The text file exceeds the {limit} MB size limit."
 msgstr "文本文件超过 {limit} MB 的大小限制。"
 
 #. Translators: Title of the file dialog for saving visible text.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:2024
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:2029
 msgid "Save Text File"
 msgstr "保存文本文件"
 
 #. Translators: Message shown after visible content is saved to a file.
-#: addon\globalPlugins\nvdaClipboard\manager\window.py:2034
+#: addon\globalPlugins\nvdaClipboard\manager\window.py:2039
 msgid "The text file was saved."
 msgstr "文本文件已保存。"
 
@@ -1587,121 +1587,201 @@ msgstr "内容已粘贴，但无法恢复原剪贴板内容"
 msgid "Pasted as plain text; formatting could not be kept"
 msgstr "作为纯文本粘贴，格式未保留。"
 
-#. Translators: Label for choosing how previous, current, and next navigation units are split.
+#. Translators: Checkbox label for a detail in the current clipboard summary.
+#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:41
+msgid "Text: current line"
+msgstr "文本：当前行号"
+
+#. Translators: Checkbox label for a detail in the current clipboard summary.
+#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:43
+msgid "Text: current column"
+msgstr "文本：当前列号"
+
+#. Translators: Checkbox label for a detail in the current clipboard summary.
+#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:45
+msgid "Text: total lines"
+msgstr "文本：总行数"
+
+#. Translators: Checkbox label for a detail in the current clipboard summary.
+#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:47
+msgid "Text: characters including whitespace"
+msgstr "文本：字符数（含空白）"
+
+#. Translators: Checkbox label for a detail in the current clipboard summary.
+#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:49
+msgid "Text: characters excluding whitespace"
+msgstr "文本：字符数（不含空白）"
+
+#. Translators: Checkbox label for a detail in the current clipboard summary.
 #: addon\globalPlugins\nvdaClipboard\settingsPanel.py:51
+msgid "Text: Han characters"
+msgstr "文本：汉字数"
+
+#. Translators: Checkbox label for a detail in the current clipboard summary.
+#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:53
+msgid "Text: punctuation marks"
+msgstr "文本：标点数"
+
+#. Translators: Checkbox label for a detail in the current clipboard summary.
+#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:55
+msgid "Text: symbols"
+msgstr "文本：符号数"
+
+#. Translators: Checkbox label for a detail in the current clipboard summary.
+#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:57
+msgid "Files: top-level items"
+msgstr "文件：顶层项目数"
+
+#. Translators: Checkbox label for a detail in the current clipboard summary.
+#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:59
+msgid "Files: total size"
+msgstr "文件：总大小"
+
+#. Translators: Checkbox label for a detail in the current clipboard summary.
+#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:61
+msgid "Files: contained files"
+msgstr "文件：包含的文件数"
+
+#. Translators: Checkbox label for a detail in the current clipboard summary.
+#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:63
+msgid "Files: contained folders"
+msgstr "文件：包含的文件夹数"
+
+#. Translators: Checkbox label for a detail in the current clipboard summary.
+#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:65
+msgid "Image: pixel dimensions"
+msgstr "图片：像素尺寸"
+
+#. Translators: Checkbox label for a detail in the current clipboard summary.
+#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:67
+msgid "Image: orientation"
+msgstr "图片：横竖方向"
+
+#. Translators: Checkbox label for a detail in the current clipboard summary.
+#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:69
+msgid "Image: color and transparency"
+msgstr "图片：颜色及透明度信息"
+
+#. Translators: Label of the checkable list controlling current clipboard summary details.
+#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:85
+msgid "Information included in the clipboard s&ummary:"
+msgstr "剪贴板摘要包含的信息(&U)："
+
+#. Translators: Label for choosing how previous, current, and next navigation units are split.
+#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:96
 msgid "Navigation unit &splitting:"
 msgstr "导航单位拆分方式(&S)："
 
 #. Translators: Split clipboard navigation units using Windows word boundaries.
-#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:57
+#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:102
 msgid "Windows word boundaries"
 msgstr "Windows 词边界"
 
 #. Translators: Split clipboard navigation units at Unicode punctuation characters.
-#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:59
+#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:104
 msgid "Split at punctuation"
 msgstr "按标点符号拆分"
 
 #. Translators: Checkbox to navigate joined words such as "getWord" as separate units.
-#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:65
+#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:110
 msgid "Split joined words by &capitalization"
 msgstr "根据大小写拆分连写单词(&C)"
 
 #. Translators: Checkbox to make each punctuation character a separate clipboard navigation unit.
-#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:73
+#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:118
 msgid "Treat &punctuation as separate navigation units"
 msgstr "将标点符号作为单独的导航单位(&P)"
 
 #. Translators: Checkbox to show clipboard content without rendering Markdown or HTML.
-#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:84
+#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:129
 msgid "Show clipboard content as plain te&xt in browse mode (do not render)"
 msgstr "在浏览模式下原样显示剪贴板内容（不渲染）(&X)"
 
 #. Translators: Checkbox to enable Tiantan Cloud Clipboard after NVDA restarts.
-#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:95
+#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:140
 msgid "Enable &Tiantan Cloud Clipboard (requires restart)"
 msgstr "启用天坦云剪贴板(&T)（需要重启）"
 
 #. Translators: Note shown under the Tiantan Cloud Clipboard option.
-#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:107
+#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:152
 msgid "Tiantan Cloud Clipboard loads only after NVDA restarts."
 msgstr "天坦云剪贴板只会在 NVDA 重启后加载。"
 
 #. Translators: Label for the number of clipboard lines moved by the page up and page down commands.
-#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:119
+#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:164
 msgid "&Number of lines to move when paging up or down:"
 msgstr "向上或向下翻页时跳转的行数(&N)："
 
 #. Translators: Checkbox to ask before closing the clipboard manager with unsaved edits.
-#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:131
+#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:176
 msgid "Ask before closing with unsaved &edits"
 msgstr "关闭有未保存编辑的内容前询问(&E)"
 
 #. Translators: Message shown after changing Tiantan Cloud Clipboard availability.
-#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:162
+#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:212
 msgid "Tiantan Cloud Clipboard changes require NVDA to restart. Restart now?"
 msgstr "天坦云剪贴板设置更改需要重启 NVDA。立即重启吗？"
 
 #. Translators: Title for the restart prompt after changing Tiantan Cloud Clipboard availability.
-#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:165
+#: addon\globalPlugins\nvdaClipboard\settingsPanel.py:215
 msgid "Restart NVDA"
 msgstr "重启 NVDA"
 
 #. Translators: Exact name of the RGB color (255, 0, 0).
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:36
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:48
 msgid "red"
 msgstr "红色"
 
 #. Translators: Exact name of the RGB color (0, 255, 0).
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:38
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:50
 msgid "green"
 msgstr "绿色"
 
 #. Translators: Exact name of the RGB color (0, 0, 255).
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:40
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:52
 msgid "blue"
 msgstr "蓝色"
 
 #. Translators: Exact name of the RGB color (255, 255, 0).
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:42
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:54
 msgid "yellow"
 msgstr "黄色"
 
 #. Translators: Exact name of the RGB color (0, 255, 255).
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:44
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:56
 msgid "cyan"
 msgstr "青色"
 
 #. Translators: Exact name of the RGB color (255, 0, 255).
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:46
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:58
 msgid "magenta"
 msgstr "品红色"
 
 #. Translators: Presented instead of lengthy text in clipboard feedback.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:56
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:68
 #, python-format
 msgid "%d character"
 msgid_plural "%d characters"
 msgstr[0] "%d 个字符"
 
 #. Translators: Clipboard list summary when text contains no visible characters.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:65
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:77
 msgid "No visible text"
 msgstr "无可见文本"
 
 #. Translators: Clipboard file summary when additional file names are omitted.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:71
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:83
 #, python-brace-format
 msgid "{names}, …"
 msgstr "{names}，……"
 
 #. Translators: Concise image metadata used inside clipboard list labels.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:78
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:90
 #, python-brace-format
 msgid "{width} by {height} pixels, {size}"
 msgstr "{width} × {height} 像素，{size}"
 
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:89
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:101
 #, python-brace-format
 msgid ""
 "Image\n"
@@ -1715,14 +1795,14 @@ msgstr ""
 "存储大小：{size}"
 
 #. Translators: Number of regular files included in a clipboard size calculation.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:119
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:137
 #, python-brace-format
 msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "{count} 个文件"
 
 #. Translators: Number of folders included in a clipboard size calculation.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:128
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:146
 #, python-brace-format
 msgid "{count} folder"
 msgid_plural "{count} folders"
@@ -1730,213 +1810,272 @@ msgstr[0] "{count} 个文件夹"
 
 #. Translators: Separator between file size, file count, and folder count.
 #. Translators: Separator between exact clipboard text statistics.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:134
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:234
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:239
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:152
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:281
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:286
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:289
 msgid ", "
 msgstr "，"
 
+#. Translators: Clipboard file calculation before any content details are available.
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:155
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:189
+#, python-brace-format
+msgid "{summary}; calculating contents"
+msgstr "{summary}；正在统计内容"
+
+#. Translators: Requested clipboard file counts could not be fully calculated.
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:158
+#, python-brace-format
+msgid "{summary}; calculation finished, incomplete results"
+msgstr "{summary}；统计完成，结果不完整"
+
 #. Translators: Finished clipboard file calculation; these counts exclude unreadable contents.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:138
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:163
 #, python-brace-format
 msgid "{summary}; calculation finished, incomplete results: {details}"
 msgstr "{summary}；统计完成，结果不完整： {details}"
 
 #. Translators: Completed clipboard file calculation with size and item counts.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:144
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:169
 #, python-brace-format
 msgid "{summary}; contents total {details}"
 msgstr "{summary}；内容合计 {details}"
 
 #. Translators: Clipboard file calculation with size and item counts accumulated so far.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:150
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:175
 #, python-brace-format
 msgid "{summary}; calculating contents, {details}"
 msgstr "{summary}；正在统计内容，当前 {details}"
 
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:158
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:183
 #, python-brace-format
 msgid ""
 "{summary}; could not calculate contents; copy the files again later to retry"
 msgstr "{summary}；无法统计内容，请稍后复制文件重试"
 
-#. Translators: Clipboard file calculation before any content details are available.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:164
-#, python-brace-format
-msgid "{summary}; calculating contents"
-msgstr "{summary}；正在统计内容"
-
 #. Translators: Clipboard text type followed by the current one-based navigation line and column.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:177
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:204
 #, python-brace-format
 msgid "{summary}: line {line}, column {column}"
 msgstr "{summary}：{line} 行，{column} 列"
 
+#. Translators: Current clipboard text navigation line.
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:211
+#, python-brace-format
+msgid "{summary}: line {line}"
+msgstr "{summary}：{line} 行"
+
+#. Translators: Current clipboard text navigation column.
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:214
+#, python-brace-format
+msgid "{summary}: column {column}"
+msgstr "{summary}：{column} 列"
+
 #. Translators: Clipboard text summary with its position while exact statistics are calculated.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:182
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:220
 #, python-brace-format
 msgid "{summary}; calculating; check again shortly"
 msgstr "{summary}；正在计算，请稍后再次查询"
 
-#. Translators: Number of user-perceived Unicode characters including whitespace; line breaks are excluded.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:194
+#. Translators: User-perceived Unicode characters including whitespace; line breaks are excluded.
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:238
 #, python-brace-format
 msgid "{count} character (including whitespace)"
 msgid_plural "{count} characters (including whitespace)"
 msgstr[0] "{count} 个字符（含空白）"
 
-#. Translators: Number of user-perceived Unicode characters excluding whitespace and line breaks.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:200
+#. Translators: User-perceived Unicode characters excluding whitespace and line breaks.
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:247
 #, python-brace-format
 msgid "{count} character (excluding whitespace)"
 msgid_plural "{count} characters (excluding whitespace)"
 msgstr[0] "{count} 个字符（不含空白）"
 
 #. Translators: Number of Han ideographic code points in clipboard text.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:210
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:257
 #, python-brace-format
 msgid "{count} Han character"
 msgid_plural "{count} Han characters"
 msgstr[0] "{count} 个汉字"
 
 #. Translators: Number of Unicode punctuation grapheme clusters in clipboard text.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:219
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:266
 #, python-brace-format
 msgid "{count} punctuation mark"
 msgid_plural "{count} punctuation marks"
 msgstr[0] "{count} 个标点"
 
 #. Translators: Number of Unicode symbol grapheme clusters in clipboard text.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:228
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:275
 #, python-brace-format
 msgid "{count} symbol"
 msgid_plural "{count} symbols"
 msgstr[0] "{count} 个符号"
 
 #. Translators: Selected character attributes follow the main, additive text statistics.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:237
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:284
 #, python-brace-format
 msgid "{details}; including {attributes}"
 msgstr "{details}；其中 {attributes}"
 
-#. Translators: Total explicit lines and exact statistics after the clipboard type and current position.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:243
+#. Translators: Total explicit lines and selected statistics after the clipboard type and position.
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:294
 #, python-brace-format
 msgid "{summary}, {count} line in total; {details}"
 msgid_plural "{summary}, {count} lines in total; {details}"
 msgstr[0] "{summary}，共 {count} 行；{details}"
 
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:300
+#, python-brace-format
+msgid "{summary}, {count} line in total"
+msgid_plural "{summary}, {count} lines in total"
+msgstr[0] "{summary}，共 {count} 行"
+
+#. Translators: Clipboard type and optional position followed by selected text statistics.
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:305
+#, python-brace-format
+msgid "{summary}; {details}"
+msgstr "{summary}；{details}"
+
+#. Translators: Clipboard file operation without the optional item count.
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:323
+msgid "Cut files"
+msgstr "已剪切文件"
+
+#. Translators: Clipboard file operation without the optional item count.
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:326
+msgid "Linked files"
+msgstr "已创建链接的文件"
+
+#. Translators: Clipboard file operation without the optional item count.
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:328
+msgid "Copied files"
+msgstr "已复制文件"
+
 #. Translators: Number of top-level file system items cut to the clipboard.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:269
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:333
 #, python-brace-format
 msgid "Cut files: {count} item"
 msgid_plural "Cut files: {count} items"
 msgstr[0] "已剪切文件：共 {count} 项"
 
 #. Translators: Number of top-level file system items linked from the clipboard.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:276
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:340
 #, python-brace-format
 msgid "Linked files: {count} item"
 msgid_plural "Linked files: {count} items"
 msgstr[0] "已创建链接的文件：共 {count} 项"
 
 #. Translators: Number of top-level file system items copied to the clipboard.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:282
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:346
 #, python-brace-format
 msgid "Copied files: {count} item"
 msgid_plural "Copied files: {count} items"
 msgstr[0] "已复制文件：共 {count} 项"
 
 #. Translators: Type of image-only clipboard content.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:288
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:352
 msgid "Image"
 msgstr "图片"
 
 #. Translators: Summary for clipboard content excluded from monitoring by its source application.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:291
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:355
 msgid "Protected clipboard content is not available"
 msgstr "受保护的剪贴板内容不可用"
 
 #. Translators: Summary used for clipboard data this add-on cannot navigate.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:296
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:360
 msgid "Unsupported clipboard content"
 msgstr "不支持的剪贴板内容"
 
 #. Translators: Orientation of an image whose width and height are equal.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:305
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:373
 msgid "square"
 msgstr "正方形"
 
 #. Translators: Orientation of an image wider than it is tall.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:308
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:376
 msgid "landscape"
 msgstr "横向"
 
 #. Translators: Orientation of an image taller than it is wide.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:311
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:379
 msgid "portrait"
 msgstr "纵向"
 
 #. Translators: Clipboard image type, dimensions, and orientation.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:313
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:383
 #, python-brace-format
 msgid "{summary}: {width} by {height} pixels, {orientation}"
 msgstr "{summary}：{orientation}，{width} × {height} 像素"
 
+#. Translators: Clipboard image summary with pixel dimensions only.
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:391
+#, python-brace-format
+msgid "{summary}: {width} by {height} pixels"
+msgstr "{summary}：{width} × {height} 像素"
+
+#. Translators: Clipboard image summary with orientation only.
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:398
+#, python-brace-format
+msgid "{summary}: {orientation}"
+msgstr "{summary}：{orientation}"
+
 #. Translators: Exact image property indicating that every pixel is fully transparent.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:321
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:403
 #, python-brace-format
 msgid "{summary}; fully transparent"
 msgstr "{summary}；全透明"
 
 #. Translators: Exact image property indicating that every pixel has the same color.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:324
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:406
 #, python-brace-format
 msgid "{summary}; solid {color}"
 msgstr "{summary}；纯{color}"
 
 #. Translators: Image summary followed by the percentage of fully transparent pixels.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:331
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:413
 #, python-brace-format
 msgid "{summary}; fully transparent pixels: {percentage}%"
 msgstr "{summary}；全透明像素占 {percentage}%"
 
 #. Translators: Image summary followed by the percentage of black or white pixels.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:337
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:419
 #, python-brace-format
 msgid "{summary}; {color} pixels: {percentage}%"
 msgstr "{summary}；{color}像素占 {percentage}%"
 
 #. Translators: Confirmation after putting one or multiple files on the clipboard.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:351
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:433
 #, python-brace-format
 msgid "{count} file put on the clipboard"
 msgid_plural "{count} files put on the clipboard"
 msgstr[0] "已将 {count} 个文件放入剪贴板"
 
 #. Translators: Confirmation after putting an image on the clipboard.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:357
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:439
 msgid "Image put on the clipboard"
 msgstr "图片已放入剪贴板"
 
 #. Translators: Confirmation after putting mixed text and image content on the clipboard.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:360
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:442
 msgid "Text and image put on the clipboard"
 msgstr "文本和图片已放入剪贴板"
 
 #. Translators: Confirmation after putting plain or formatted text on the clipboard.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:362
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:444
 msgid "Text put on the clipboard"
 msgstr "文本已放入剪贴板"
 
 #. Translators: Navigable clipboard file entry with name, position, and full path.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:371
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:453
 #, python-brace-format
 msgid "{name}, item {index} of {count}, {path}"
 msgstr "{name}，第 {index} 项，共 {count} 项，{path}"
 
 #. Translators: Summary used when a file-list clipboard format contains no paths.
-#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:379
+#: addon\globalPlugins\nvdaClipboard\summary\formatting.py:461
 msgid "No files in clipboard"
 msgstr "剪贴板中没有文件"
 
@@ -2125,20 +2264,34 @@ msgid ""
 "NVDA. You can browse clipboard content, keep a history, work with images and "
 "copied files, and synchronize content between computers."
 msgstr ""
-"NVDA 剪贴板让你更方便地使用 NVDA 浏览和复用 Windows 剪贴板内容。你可以浏览"
-"剪贴板内容、保留历史记录、处理图片和复制的文件，以及在多台电脑间同步内容。"
+"NVDA 剪贴板让你更方便地使用 NVDA 浏览和复用 Windows 剪贴板内容。你可以浏览剪"
+"贴板内容、保留历史记录、处理图片和复制的文件，以及在多台电脑间同步内容。"
 
 #. Brief changelog for this version
 #. Translators: what's new content for the add-on version to be shown in the add-on store
 #: buildVars.py:40
 msgid ""
-"### 0.5.5\n"
+"### 0.5.7\n"
 "\n"
-"- Content already on the clipboard when NVDA starts is now saved to history."
+"- Added settings to choose which text, file, and image details are included "
+"in clipboard summaries.\n"
+"- Fixed the Clipboard Manager resetting the editing position after saving "
+"text."
 msgstr ""
-"### 0.5.5\n"
+"### 0.5.7\n"
 "\n"
-"- NVDA 启动时，剪贴板中已有的内容现在会保存到历史记录。"
+"- 新增设置，可选择剪贴板摘要包含的文本、文件和图片信息。\n"
+"- 修复剪贴板管理器保存文本后编辑位置回到开头的问题。"
+
+#~ msgid ""
+#~ "### 0.5.5\n"
+#~ "\n"
+#~ "- Content already on the clipboard when NVDA starts is now saved to "
+#~ "history."
+#~ msgstr ""
+#~ "### 0.5.5\n"
+#~ "\n"
+#~ "- NVDA 启动时，剪贴板中已有的内容现在会保存到历史记录。"
 
 #~ msgid ""
 #~ "NVDA Clipboard adds accessible navigation and bounded SQLite history for "

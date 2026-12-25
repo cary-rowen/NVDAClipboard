@@ -56,7 +56,8 @@ class SummaryOptionsTests(unittest.TestCase):
 			panel.makeSettings(Mock())
 			fields = [field for field, _label in settings._SUMMARY_FIELDS]
 			self.assertEqual(
-				_TEXT_FIELDS | _IMAGE_FIELDS | formatting.FILE_STATISTIC_FIELDS | {"itemCount"}, set(fields)
+				_TEXT_FIELDS | _IMAGE_FIELDS | formatting.FILE_STATISTIC_FIELDS | {"itemCount"},
+				set(fields),
 			)
 			self.assertEqual(len(fields), len(set(fields)))
 			self.assertEqual(
@@ -92,7 +93,9 @@ class SummaryOptionsTests(unittest.TestCase):
 		):
 			with self.subTest(contentType=contentType):
 				with patch.object(
-					controllerModule, "TextStatisticsCalculation", textStats.TextStatisticsCalculation
+					controllerModule,
+					"TextStatisticsCalculation",
+					textStats.TextStatisticsCalculation,
 				):
 					controller._applyCurrentSnapshot(
 						clipboardMonitor.ClipboardSnapshot(
@@ -101,7 +104,7 @@ class SummaryOptionsTests(unittest.TestCase):
 							imageWidth=20,
 							imageHeight=10,
 							imageTransparentPercentage=100,
-						)
+						),
 					)
 				with (
 					patch.object(controller._summaryCalculation, "start") as start,
@@ -251,12 +254,14 @@ class SummaryOptionsTests(unittest.TestCase):
 
 	def testConfigurationUsesCurrentProfileAndStableNames(self):
 		self.assertEqual(
-			"string_list(default=list())", _CONFIG.conf.spec["nvdaClipboard"]["excludedSummaryFields"]
+			"string_list(default=list())",
+			_CONFIG.conf.spec["nvdaClipboard"]["excludedSummaryFields"],
 		)
 		section = {"excludedSummaryFields": ["column", "unknownFutureField"]}
 		with patch.object(configuration, "getSection", return_value=section):
 			self.assertEqual(
-				frozenset(section["excludedSummaryFields"]), configuration.getExcludedSummaryFields()
+				frozenset(section["excludedSummaryFields"]),
+				configuration.getExcludedSummaryFields(),
 			)
 			section["excludedSummaryFields"] = []
 			self.assertEqual(frozenset(), configuration.getExcludedSummaryFields())
@@ -269,11 +274,13 @@ class SummaryOptionsTests(unittest.TestCase):
 				imageData=b"payload",
 				imageWidth=20,
 				imageHeight=10,
-			)
+			),
 		)
 		self.assertIsNone(controller._summarySnapshot.imageData)
 		with patch.object(
-			controllerModule, "getExcludedSummaryFields", return_value=_IMAGE_FIELDS
+			controllerModule,
+			"getExcludedSummaryFields",
+			return_value=_IMAGE_FIELDS,
 		) as options:
 			with patch.object(controllerModule.ui, "message") as message:
 				controller.reportClipboardSummary()
@@ -295,7 +302,9 @@ class SummaryOptionsTests(unittest.TestCase):
 				controller._reportCalculatedSummary = Mock()
 				with patch.object(controllerModule, "FileSizeCalculation", fileSize.FileSizeCalculation):
 					with patch.object(
-						controllerModule, "getExcludedSummaryFields", return_value=excluded
+						controllerModule,
+						"getExcludedSummaryFields",
+						return_value=excluded,
 					) as options:
 						controller.reportClipboardSummary()
 						calculation.start.assert_not_called()

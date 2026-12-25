@@ -230,7 +230,7 @@ class FileSizeSummaryPipelineTests(_PipelineTestCase):
 		self.controller._summary = "Files"
 		self.controller._getReportSummary = Mock(return_value="Files")
 		self.enterContext(
-			patch.object(controllerModule, "getExcludedSummaryFields", return_value=frozenset())
+			patch.object(controllerModule, "getExcludedSummaryFields", return_value=frozenset()),
 		)
 		self.calculation = Mock(spec=fileSize.FileSizeCalculation)
 		self.calculation.start.side_effect = (True, False)
