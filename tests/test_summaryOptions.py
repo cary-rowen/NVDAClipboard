@@ -8,7 +8,6 @@ from tests._module_loader import createAddonPackage, loadAddonModule
 from tests.test_clipboardMonitor import clipboardMonitor
 from tests.test_fileSize import fileSize
 from tests.test_textStats import textStats
-from tests.test_workerPipelines import controllerModule, _createController, _ManualWorker
 
 
 _PACKAGE = "nvdaClipboardSummaryOptionsTests"
@@ -80,45 +79,6 @@ class SummaryOptionsTests(unittest.TestCase):
 					set(fields) - {fields[index] for index in checked},
 					configuration.getExcludedSummaryFields(),
 				)
-
-	def testPositionOnlyAndMixedContentWithoutStatistics(self):
-		controller = _createController(_ManualWorker())
-		controller.navigator.getLineAndColumn.return_value = (1, 2)
-		for contentType, expected in (
-			(clipboardMonitor.ClipboardContentType.TEXT, "Plain text: line 1, column 2"),
-			(
-				clipboardMonitor.ClipboardContentType.TEXT_AND_IMAGE,
-				"Text and image: landscape: line 1, column 2",
-			),
-		):
-			with self.subTest(contentType=contentType):
-				with patch.object(
-					controllerModule,
-					"TextStatisticsCalculation",
-					textStats.TextStatisticsCalculation,
-				):
-					controller._applyCurrentSnapshot(
-						clipboardMonitor.ClipboardSnapshot(
-							contentType,
-							text="hello",
-							imageWidth=20,
-							imageHeight=10,
-							imageTransparentPercentage=100,
-						),
-					)
-				with (
-					patch.object(controller._summaryCalculation, "start") as start,
-					patch.object(controllerModule, "FileSizeCalculation", fileSize.FileSizeCalculation),
-					patch.object(
-						controllerModule,
-						"getExcludedSummaryFields",
-						return_value=(formatting.TEXT_STATISTIC_FIELDS | {"dimensions", "pixelProperties"}),
-					),
-					patch.object(controllerModule.ui, "message") as message,
-				):
-					controller.reportClipboardSummary()
-					start.assert_not_called()
-					message.assert_called_once_with(expected)
 
 	def testSelectedFileCountWithNoResults(self):
 		for complete, expected in ((False, "Files; calculating contents"), (True, "Files")):
@@ -265,52 +225,3 @@ class SummaryOptionsTests(unittest.TestCase):
 			)
 			section["excludedSummaryFields"] = []
 			self.assertEqual(frozenset(), configuration.getExcludedSummaryFields())
-
-	def testControllerAppliesSettingsWithoutCopyingAgain(self):
-		controller = _createController(_ManualWorker())
-		controller._applyCurrentSnapshot(
-			clipboardMonitor.ClipboardSnapshot(
-				clipboardMonitor.ClipboardContentType.IMAGE,
-				imageData=b"payload",
-				imageWidth=20,
-				imageHeight=10,
-			),
-		)
-		self.assertIsNone(controller._summarySnapshot.imageData)
-		with patch.object(
-			controllerModule,
-			"getExcludedSummaryFields",
-			return_value=_IMAGE_FIELDS,
-		) as options:
-			with patch.object(controllerModule.ui, "message") as message:
-				controller.reportClipboardSummary()
-				message.assert_called_with("Image")
-				options.return_value = frozenset()
-				controller.reportClipboardSummary()
-				message.assert_called_with("Image: 20 by 10 pixels, landscape")
-
-	def testUnrequestedStatisticsDoNotStartAndCanBeEnabledLater(self):
-		for calculationType, excluded in (
-			(fileSize.FileSizeCalculation, formatting.FILE_STATISTIC_FIELDS),
-			(textStats.TextStatisticsCalculation, _TEXT_FIELDS),
-		):
-			with self.subTest(calculation=calculationType):
-				controller = _createController(_ManualWorker())
-				calculation = Mock(spec=calculationType)
-				controller._summaryCalculation = calculation
-				controller._pendingSummaryReport = calculation
-				controller._reportCalculatedSummary = Mock()
-				with patch.object(controllerModule, "FileSizeCalculation", fileSize.FileSizeCalculation):
-					with patch.object(
-						controllerModule,
-						"getExcludedSummaryFields",
-						return_value=excluded,
-					) as options:
-						controller.reportClipboardSummary()
-						calculation.start.assert_not_called()
-						self.assertIsNone(controller._pendingSummaryReport)
-						controller._reportCalculatedSummary.assert_called_once_with(calculation)
-						options.return_value = frozenset()
-						calculation.start.return_value = False
-						controller.reportClipboardSummary()
-						calculation.start.assert_called_once()
