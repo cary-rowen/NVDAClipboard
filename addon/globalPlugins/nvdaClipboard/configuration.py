@@ -27,6 +27,7 @@ _DEFAULT_PAGE_LINE_COUNT = 10
 
 config.conf.spec.setdefault("nvdaClipboard", {}).update(
 	{
+		"excludedSummaryFields": "string_list(default=list())",
 		"pageLineCount": (
 			f"integer(default={_DEFAULT_PAGE_LINE_COUNT}, min={MIN_PAGE_LINE_COUNT}, max={MAX_PAGE_LINE_COUNT})"
 		),
@@ -91,3 +92,7 @@ def getShowClipboardContentAsPlainText() -> bool:
 def getManagerWindowState() -> config.AggregatedSection:
 	"""Return the persisted manager window geometry section."""
 	return cast(config.AggregatedSection, getSection()["managerWindow"])
+
+
+def getExcludedSummaryFields() -> frozenset[str]:
+	return frozenset(cast(list[str], getSection()["excludedSummaryFields"]))

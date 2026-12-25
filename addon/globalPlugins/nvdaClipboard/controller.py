@@ -39,7 +39,7 @@ from .clipboard.monitor import (
 	ClipboardSnapshot,
 	ClipboardWriteError,
 )
-from .configuration import getShowClipboardContentAsPlainText
+from .configuration import getExcludedSummaryFields, getShowClipboardContentAsPlainText
 from .clipboard.payload import (
 	MAX_IMAGE_BYTES,
 	getPngImageInfo,
@@ -95,6 +95,8 @@ from .storage.models import (
 	ClipboardItemType,
 )
 from .summary.formatting import (
+	FILE_STATISTIC_FIELDS,
+	TEXT_STATISTIC_FIELDS,
 	formatCurrentSummary,
 	formatFileNavigationText,
 	formatFileSizeSummary,
@@ -258,6 +260,7 @@ class ClipboardController:
 		self._summaryCalculation: _SummaryCalculation | None = None
 		self._pendingSummaryReport: _SummaryCalculation | None = None
 		self._missingFileCleanupInProgress = False
+		self._summarySnapshot = ClipboardSnapshot(ClipboardContentType.EMPTY)
 		# Translators: Summary used when the system clipboard is empty.
 		self._summary = _("Clipboard is empty")
 		self.navigator.setText(self._summary)
@@ -501,7 +504,14 @@ class ClipboardController:
 		"""Report a concise summary of the current clipboard content."""
 		calculation = self._summaryCalculation
 		if calculation is None:
-			ui.message(self._summary)
+			ui.message(self._getReportSummary())
+			return
+		fields = (
+			FILE_STATISTIC_FIELDS if isinstance(calculation, FileSizeCalculation) else TEXT_STATISTIC_FIELDS
+		)
+		if fields <= getExcludedSummaryFields():
+			self._pendingSummaryReport = None
+			self._reportCalculatedSummary(calculation)
 			return
 		if calculation.start(onComplete=self._onSummaryCalculationComplete):
 			self._pendingSummaryReport = calculation
@@ -571,16 +581,31 @@ class ClipboardController:
 		else:
 			self._reportTextStatisticsSummary(calculation)
 
+	def _getReportSummary(self) -> str:
+		return formatCurrentSummary(self._summarySnapshot, getExcludedSummaryFields())
+
 	def _reportFileSizeSummary(self, calculation: FileSizeCalculation) -> None:
 		"""Report the latest size and item counts for the current clipboard files."""
 		_ = calculation.poll()
-		ui.message(formatFileSizeSummary(self._summary, calculation.getProgress()))
+		ui.message(
+			formatFileSizeSummary(
+				self._getReportSummary(), calculation.getProgress(), getExcludedSummaryFields()
+			)
+		)
 
 	def _reportTextStatisticsSummary(self, calculation: TextStatisticsCalculation) -> None:
 		"""Report exact completed text statistics or the current calculation state."""
 		progress = calculation.getProgress()
 		lineNumber, columnNumber = self.navigator.getLineAndColumn()
-		ui.message(formatTextStatisticsReport(self._summary, lineNumber, columnNumber, progress))
+		ui.message(
+			formatTextStatisticsReport(
+				self._getReportSummary(),
+				lineNumber,
+				columnNumber,
+				progress,
+				getExcludedSummaryFields(),
+			)
+		)
 
 	def moveToFirstLine(self) -> None:
 		"""Move to and report the first clipboard line."""
@@ -1233,6 +1258,7 @@ class ClipboardController:
 		if self._consumePendingWrite(snapshot):
 			self._awaitingInitialSnapshot = False
 			if self._pendingWritesWereApplied and snapshot.contentType in IMAGE_CONTENT_TYPES:
+				self._summarySnapshot = replace(snapshot, text="", html=None, rtf=None, imageData=None)
 				self._summary = formatCurrentSummary(snapshot)
 				if snapshot.contentType == ClipboardContentType.IMAGE:
 					self.navigator.setText(self._summary)
@@ -1320,6 +1346,7 @@ class ClipboardController:
 		self._contentType = snapshot.contentType
 		self._text = snapshot.text
 		self._canUpload = snapshot.canUpload
+		self._summarySnapshot = replace(snapshot, text="", html=None, rtf=None, imageData=None)
 		self._summary = formatCurrentSummary(snapshot)
 		if snapshot.contentType in _TEXT_CONTENT_TYPES and snapshot.text:
 			navigationText = snapshot.text

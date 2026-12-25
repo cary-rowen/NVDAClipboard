@@ -25,6 +25,7 @@ from .configuration import (
 	getConfirmOnClose,
 	getShowClipboardContentAsPlainText,
 	getSection,
+	getExcludedSummaryFields,
 	getTiantanEnabled,
 )
 from .tiantan.sync import getTiantanSupportState
@@ -34,6 +35,39 @@ addonHandler.initTranslation()
 
 _NAVIGATION_SPLIT_MODES = tuple(NavigationSplitMode)
 _PUNCTUATION_MODE_INDEX = _NAVIGATION_SPLIT_MODES.index(NavigationSplitMode.PUNCTUATION)
+
+_SUMMARY_FIELDS = (
+	# Translators: Checkbox label for a detail in the current clipboard summary.
+	("line", _("Text: current line")),
+	# Translators: Checkbox label for a detail in the current clipboard summary.
+	("column", _("Text: current column")),
+	# Translators: Checkbox label for a detail in the current clipboard summary.
+	("lineCount", _("Text: total lines")),
+	# Translators: Checkbox label for a detail in the current clipboard summary.
+	("characterCount", _("Text: characters including whitespace")),
+	# Translators: Checkbox label for a detail in the current clipboard summary.
+	("nonWhitespaceCharacterCount", _("Text: characters excluding whitespace")),
+	# Translators: Checkbox label for a detail in the current clipboard summary.
+	("hanCharacterCount", _("Text: Han characters")),
+	# Translators: Checkbox label for a detail in the current clipboard summary.
+	("punctuationCount", _("Text: punctuation marks")),
+	# Translators: Checkbox label for a detail in the current clipboard summary.
+	("symbolCount", _("Text: symbols")),
+	# Translators: Checkbox label for a detail in the current clipboard summary.
+	("itemCount", _("Files: top-level items")),
+	# Translators: Checkbox label for a detail in the current clipboard summary.
+	("byteCount", _("Files: total size")),
+	# Translators: Checkbox label for a detail in the current clipboard summary.
+	("fileCount", _("Files: contained files")),
+	# Translators: Checkbox label for a detail in the current clipboard summary.
+	("directoryCount", _("Files: contained folders")),
+	# Translators: Checkbox label for a detail in the current clipboard summary.
+	("dimensions", _("Image: pixel dimensions")),
+	# Translators: Checkbox label for a detail in the current clipboard summary.
+	("orientation", _("Image: orientation")),
+	# Translators: Checkbox label for a detail in the current clipboard summary.
+	("pixelProperties", _("Image: color and transparency")),
+)
 
 
 class NVDAClipboardSettingsPanel(SettingsPanel):
@@ -46,6 +80,17 @@ class NVDAClipboardSettingsPanel(SettingsPanel):
 	def makeSettings(self, settingsSizer: wx.BoxSizer) -> None:
 		"""Add NVDA Clipboard controls to the settings panel."""
 		sizerHelper = guiHelper.BoxSizerHelper(self, sizer=settingsSizer)
+		self.summaryFieldsList = sizerHelper.addLabeledControl(
+			# Translators: Label of the checkable list controlling current clipboard summary details.
+			_("Information included in the clipboard s&ummary:"),
+			nvdaControls.CustomCheckListBox,
+			choices=[label for _field, label in _SUMMARY_FIELDS],
+		)
+		excluded = getExcludedSummaryFields()
+		self.summaryFieldsList.CheckedItems = [
+			index for index, (field, _label) in enumerate(_SUMMARY_FIELDS) if field not in excluded
+		]
+		self.summaryFieldsList.Select(0)
 		navigationSplitMode, splitCamelCase, separatePunctuation = getNavigationSplitSettings()
 		# Translators: Label for choosing how previous, current, and next navigation units are split.
 		navigationSplitLabel = _("Navigation unit &splitting:")
@@ -141,6 +186,11 @@ class NVDAClipboardSettingsPanel(SettingsPanel):
 	def onSave(self) -> None:
 		"""Save the configured clipboard navigation settings."""
 		section = getSection()
+		section["excludedSummaryFields"] = [
+			field
+			for index, (field, _label) in enumerate(_SUMMARY_FIELDS)
+			if index not in self.summaryFieldsList.CheckedItems
+		]
 		section["pageLineCount"] = self.pageLineCountSpin.GetValue()
 		section["navigationSplitMode"] = _NAVIGATION_SPLIT_MODES[
 			self.navigationSplitChoice.GetSelection()

@@ -27,6 +27,18 @@ if TYPE_CHECKING:
 
 addonHandler.initTranslation()
 
+TEXT_STATISTIC_FIELDS = frozenset(
+	{
+		"lineCount",
+		"characterCount",
+		"nonWhitespaceCharacterCount",
+		"hanCharacterCount",
+		"punctuationCount",
+		"symbolCount",
+	}
+)
+FILE_STATISTIC_FIELDS = frozenset({"byteCount", "fileCount", "directoryCount"})
+
 _SFBS_FLAGS_TRUNCATE_UNDISPLAYED_DECIMAL_DIGITS = 2
 _strFormatByteSizeEx = OleDLL("shlwapi").StrFormatByteSizeEx
 _strFormatByteSizeEx.argtypes = (c_ulonglong, UINT, LPWSTR, UINT)
@@ -107,12 +119,18 @@ def formatDataSize(byteCount: int) -> str:
 	return sizeBuffer.value
 
 
-def formatFileSizeSummary(contentSummary: str, progress: FileSizeProgress) -> str:
+def formatFileSizeSummary(
+	contentSummary: str,
+	progress: FileSizeProgress,
+	excluded: frozenset[str] = frozenset(),
+) -> str:
 	"""Return the latest size and item counts for the current clipboard files."""
+	if FILE_STATISTIC_FIELDS <= excluded:
+		return contentSummary
 	hasResults = bool(progress.fileCount or (progress.isComplete and not progress.isIncomplete))
 	if hasResults:
-		details = [formatDataSize(progress.byteCount)]
-		if progress.fileCount:
+		details = [formatDataSize(progress.byteCount)] if "byteCount" not in excluded else []
+		if progress.fileCount and "fileCount" not in excluded:
 			details.append(
 				ngettext(
 					# Translators: Number of regular files included in a clipboard size calculation.
@@ -121,7 +139,7 @@ def formatFileSizeSummary(contentSummary: str, progress: FileSizeProgress) -> st
 					progress.fileCount,
 				).format(count=progress.fileCount),
 			)
-		if progress.directoryCount:
+		if progress.directoryCount and "directoryCount" not in excluded:
 			details.append(
 				ngettext(
 					# Translators: Number of folders included in a clipboard size calculation.
@@ -132,6 +150,13 @@ def formatFileSizeSummary(contentSummary: str, progress: FileSizeProgress) -> st
 			)
 		# Translators: Separator between file size, file count, and folder count.
 		detailsText = _(", ").join(details)
+		if not details:
+			if not progress.isComplete:
+				return _("{summary}; calculating contents").format(summary=contentSummary)
+			if progress.isIncomplete:
+				# Translators: Requested clipboard file counts could not be fully calculated.
+				return _("{summary}; calculation finished, incomplete results").format(summary=contentSummary)
+			return contentSummary
 		if progress.isComplete:
 			if progress.isIncomplete:
 				# Translators: Finished clipboard file calculation; these counts exclude unreadable contents.
@@ -170,40 +195,62 @@ def formatTextStatisticsReport(
 	lineNumber: int,
 	columnNumber: int,
 	progress: TextStatisticsProgress,
+	excluded: frozenset[str] = frozenset(),
 ) -> str:
 	"""Return exact completed text statistics or the current calculation state with the position."""
-	summary = _(
+	summary = contentSummary
+	if "line" not in excluded and "column" not in excluded:
 		# Translators: Clipboard text type followed by the current one-based navigation line and column.
-		"{summary}: line {line}, column {column}",
-	).format(summary=contentSummary, line=lineNumber, column=columnNumber)
+		summary = _("{summary}: line {line}, column {column}").format(
+			summary=summary,
+			line=lineNumber,
+			column=columnNumber,
+		)
+	elif "line" not in excluded:
+		# Translators: Current clipboard text navigation line.
+		summary = _("{summary}: line {line}").format(summary=summary, line=lineNumber)
+	elif "column" not in excluded:
+		# Translators: Current clipboard text navigation column.
+		summary = _("{summary}: column {column}").format(summary=summary, column=columnNumber)
+	if TEXT_STATISTIC_FIELDS <= excluded:
+		return summary
 	if not progress.isComplete:
 		summary = _(
 			# Translators: Clipboard text summary with its position while exact statistics are calculated.
 			"{summary}; calculating; check again shortly",
 		).format(summary=summary)
 	elif progress.statistics is not None:
-		summary = _formatTextStatisticsSummary(summary, progress.statistics)
+		summary = _formatTextStatisticsSummary(summary, progress.statistics, excluded)
 	return summary
 
 
-def _formatTextStatisticsSummary(summary: str, statistics: TextStatistics) -> str:
+def _formatTextStatisticsSummary(
+	summary: str,
+	statistics: TextStatistics,
+	excluded: frozenset[str] = frozenset(),
+) -> str:
 	"""Append exact, non-zero Unicode statistics to a positioned text summary."""
-	details = [
-		ngettext(
-			# Translators: Number of user-perceived Unicode characters including whitespace; line breaks are excluded.
-			"{count} character (including whitespace)",
-			"{count} characters (including whitespace)",
-			statistics.characterCount,
-		).format(count=statistics.characterCount),
-		ngettext(
-			# Translators: Number of user-perceived Unicode characters excluding whitespace and line breaks.
-			"{count} character (excluding whitespace)",
-			"{count} characters (excluding whitespace)",
-			statistics.nonWhitespaceCharacterCount,
-		).format(count=statistics.nonWhitespaceCharacterCount),
-	]
+	details = []
+	if "characterCount" not in excluded:
+		details.append(
+			ngettext(
+				# Translators: User-perceived Unicode characters including whitespace; line breaks are excluded.
+				"{count} character (including whitespace)",
+				"{count} characters (including whitespace)",
+				statistics.characterCount,
+			).format(count=statistics.characterCount)
+		)
+	if "nonWhitespaceCharacterCount" not in excluded:
+		details.append(
+			ngettext(
+				# Translators: User-perceived Unicode characters excluding whitespace and line breaks.
+				"{count} character (excluding whitespace)",
+				"{count} characters (excluding whitespace)",
+				statistics.nonWhitespaceCharacterCount,
+			).format(count=statistics.nonWhitespaceCharacterCount)
+		)
 	attributes = []
-	if statistics.hanCharacterCount:
+	if statistics.hanCharacterCount and "hanCharacterCount" not in excluded:
 		attributes.append(
 			ngettext(
 				# Translators: Number of Han ideographic code points in clipboard text.
@@ -212,7 +259,7 @@ def _formatTextStatisticsSummary(summary: str, statistics: TextStatistics) -> st
 				statistics.hanCharacterCount,
 			).format(count=statistics.hanCharacterCount),
 		)
-	if statistics.punctuationCount:
+	if statistics.punctuationCount and "punctuationCount" not in excluded:
 		attributes.append(
 			ngettext(
 				# Translators: Number of Unicode punctuation grapheme clusters in clipboard text.
@@ -221,7 +268,7 @@ def _formatTextStatisticsSummary(summary: str, statistics: TextStatistics) -> st
 				statistics.punctuationCount,
 			).format(count=statistics.punctuationCount),
 		)
-	if statistics.symbolCount:
+	if statistics.symbolCount and "symbolCount" not in excluded:
 		attributes.append(
 			ngettext(
 				# Translators: Number of Unicode symbol grapheme clusters in clipboard text.
@@ -232,25 +279,33 @@ def _formatTextStatisticsSummary(summary: str, statistics: TextStatistics) -> st
 		)
 	# Translators: Separator between exact clipboard text statistics.
 	detailsText = _(", ").join(details)
-	if attributes:
+	if attributes and details:
 		# Translators: Selected character attributes follow the main, additive text statistics.
 		detailsText = _("{details}; including {attributes}").format(
 			details=detailsText,
 			attributes=_(", ").join(attributes),
 		)
-	return ngettext(
-		# Translators: Total explicit lines and exact statistics after the clipboard type and current position.
-		"{summary}, {count} line in total; {details}",
-		"{summary}, {count} lines in total; {details}",
-		statistics.lineCount,
-	).format(
-		summary=summary,
-		count=statistics.lineCount,
-		details=detailsText,
-	)
+	elif attributes:
+		detailsText = _(", ").join(attributes)
+	if "lineCount" not in excluded:
+		if detailsText:
+			return ngettext(
+				# Translators: Total explicit lines and selected statistics after the clipboard type and position.
+				"{summary}, {count} line in total; {details}",
+				"{summary}, {count} lines in total; {details}",
+				statistics.lineCount,
+			).format(summary=summary, count=statistics.lineCount, details=detailsText)
+		# Translators: Clipboard summary with only the total line count appended.
+		return ngettext(
+			"{summary}, {count} line in total",
+			"{summary}, {count} lines in total",
+			statistics.lineCount,
+		).format(summary=summary, count=statistics.lineCount)
+	# Translators: Clipboard type and optional position followed by selected text statistics.
+	return _("{summary}; {details}").format(summary=summary, details=detailsText) if detailsText else summary
 
 
-def formatCurrentSummary(snapshot: ClipboardSnapshot) -> str:
+def formatCurrentSummary(snapshot: ClipboardSnapshot, excluded: frozenset[str] = frozenset()) -> str:
 	"""Return a concise description of the current system clipboard."""
 	if snapshot.contentType == ClipboardContentType.TEXT:
 		# Translators: Type-only summary of plain text before exact statistics are available.
@@ -260,8 +315,17 @@ def formatCurrentSummary(snapshot: ClipboardSnapshot) -> str:
 		return _("Formatted text")
 	if snapshot.contentType == ClipboardContentType.TEXT_AND_IMAGE:
 		# Translators: Type of clipboard content containing both text and an image.
-		return _formatCurrentImageSummary(snapshot, _("Text and image"))
+		return _formatCurrentImageSummary(snapshot, _("Text and image"), excluded)
 	if snapshot.contentType == ClipboardContentType.FILES:
+		if "itemCount" in excluded:
+			if snapshot.filesWereCut:
+				# Translators: Clipboard file operation without the optional item count.
+				return _("Cut files")
+			if snapshot.filesWereLinked:
+				# Translators: Clipboard file operation without the optional item count.
+				return _("Linked files")
+			# Translators: Clipboard file operation without the optional item count.
+			return _("Copied files")
 		itemCount = len(snapshot.files)
 		if snapshot.filesWereCut:
 			return ngettext(
@@ -285,7 +349,7 @@ def formatCurrentSummary(snapshot: ClipboardSnapshot) -> str:
 		).format(count=itemCount)
 	if snapshot.contentType == ClipboardContentType.IMAGE:
 		# Translators: Type of image-only clipboard content.
-		return _formatCurrentImageSummary(snapshot, _("Image"))
+		return _formatCurrentImageSummary(snapshot, _("Image"), excluded)
 	if snapshot.contentType == ClipboardContentType.PROTECTED:
 		# Translators: Summary for clipboard content excluded from monitoring by its source application.
 		return _("Protected clipboard content is not available")
@@ -296,7 +360,11 @@ def formatCurrentSummary(snapshot: ClipboardSnapshot) -> str:
 	return _("Unsupported clipboard content")
 
 
-def _formatCurrentImageSummary(snapshot: ClipboardSnapshot, contentType: str) -> str:
+def _formatCurrentImageSummary(
+	snapshot: ClipboardSnapshot,
+	contentType: str,
+	excluded: frozenset[str] = frozenset(),
+) -> str:
 	"""Return image metadata and trustworthy pixel properties for the current clipboard."""
 	if not snapshot.imageWidth or not snapshot.imageHeight:
 		return contentType
@@ -309,13 +377,27 @@ def _formatCurrentImageSummary(snapshot: ClipboardSnapshot, contentType: str) ->
 	else:
 		# Translators: Orientation of an image taller than it is wide.
 		orientation = _("portrait")
-	# Translators: Clipboard image type, dimensions, and orientation.
-	summary = _("{summary}: {width} by {height} pixels, {orientation}").format(
-		summary=contentType,
-		width=snapshot.imageWidth,
-		height=snapshot.imageHeight,
-		orientation=orientation,
-	)
+	summary = contentType
+	if "dimensions" not in excluded and "orientation" not in excluded:
+		# Translators: Clipboard image type, dimensions, and orientation.
+		summary = _("{summary}: {width} by {height} pixels, {orientation}").format(
+			summary=summary,
+			width=snapshot.imageWidth,
+			height=snapshot.imageHeight,
+			orientation=orientation,
+		)
+	elif "dimensions" not in excluded:
+		# Translators: Clipboard image summary with pixel dimensions only.
+		summary = _("{summary}: {width} by {height} pixels").format(
+			summary=summary,
+			width=snapshot.imageWidth,
+			height=snapshot.imageHeight,
+		)
+	elif "orientation" not in excluded:
+		# Translators: Clipboard image summary with orientation only.
+		summary = _("{summary}: {orientation}").format(summary=summary, orientation=orientation)
+	if "pixelProperties" in excluded:
+		return summary
 	if snapshot.imageTransparentPercentage == 100:
 		# Translators: Exact image property indicating that every pixel is fully transparent.
 		return _("{summary}; fully transparent").format(summary=summary)

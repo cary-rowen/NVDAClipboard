@@ -1114,6 +1114,7 @@ class ClipboardSelectionControllerTests(unittest.TestCase):
 		"""Refresh image summaries only for consumed writes that were applied locally."""
 		for applied in (True, False):
 			with self.subTest(applied=applied):
+				originalSnapshot = object()
 				navigator = ClipboardNavigator("original summary")
 				controller = SimpleNamespace(
 					_isStarted=True,
@@ -1121,6 +1122,7 @@ class ClipboardSelectionControllerTests(unittest.TestCase):
 					_pendingWritesWereApplied=applied,
 					_awaitingInitialSnapshot=True,
 					_summary="original summary",
+					_summarySnapshot=originalSnapshot,
 					_paster=SimpleNamespace(matchesTemporaryContent=Mock(return_value=False)),
 					navigator=navigator,
 					_applySnapshot=Mock(),
@@ -1130,6 +1132,7 @@ class ClipboardSelectionControllerTests(unittest.TestCase):
 					clipboardMonitor.ClipboardContentType.IMAGE,
 					imageFormat="PNG",
 					imageData=b"png",
+					imageTransparentPercentage=100,
 					sequenceNumber=5,
 				)
 
@@ -1144,6 +1147,11 @@ class ClipboardSelectionControllerTests(unittest.TestCase):
 				expectedSummary = "image summary" if applied else "original summary"
 				self.assertEqual(expectedSummary, controller._summary)
 				self.assertEqual(expectedSummary, navigator._owner.text)
+
+				if applied:
+					self.assertEqual(replace(snapshot, imageData=None), controller._summarySnapshot)
+				else:
+					self.assertIs(originalSnapshot, controller._summarySnapshot)
 
 	def testTemporaryPasteFallbackRetainsOriginalClipboardAndPosition(self) -> None:
 		"""Keep payload, ownership and restoration correct across one optional text fallback."""
